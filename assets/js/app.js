@@ -1,4 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
+  const appLayout = document.getElementById('app-layout');
+  const toggleSidebarBtn = document.getElementById('toggle-sidebar');
   const appView = document.getElementById('app-view');
   const headerSub = document.getElementById('header-sub');
   const headerTitle = document.getElementById('header-title');
@@ -10,7 +12,21 @@ document.addEventListener('DOMContentLoaded', () => {
   const closeSheetBtn = document.getElementById('close-sheet');
   const quickForm = document.getElementById('quick-form');
 
-  // 1. TEMPLATE HALAMAN (SPA Views)
+  // 1. LOGIKA TUTUP / BUKA SIDEBAR (DESKTOP)
+  if (toggleSidebarBtn && appLayout) {
+    const isCollapsed = localStorage.getItem('sidebarCollapsed') === 'true';
+    if (isCollapsed) {
+      appLayout.classList.add('sidebar-collapsed');
+    }
+
+    toggleSidebarBtn.addEventListener('click', () => {
+      appLayout.classList.toggle('sidebar-collapsed');
+      const collapsedState = appLayout.classList.contains('sidebar-collapsed');
+      localStorage.setItem('sidebarCollapsed', collapsedState);
+    });
+  }
+
+  // 2. TEMPLATE HALAMAN (SPA Views)
   const pages = {
     beranda: {
       sub: 'Selamat Datang kembali,',
@@ -102,7 +118,7 @@ document.addEventListener('DOMContentLoaded', () => {
       `
     },
 
-    jadwal: {
+        jadwal: {
       sub: 'Agenda & Kegiatan',
       title: 'Jadwal Aktivitas',
       content: `
@@ -150,7 +166,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   };
 
-  // 2. FUNGSI RENDER HALAMAN (SPA)
+  // 3. FUNGSI RENDER HALAMAN (SPA)
   window.navigateTo = function(pageName) {
     const page = pages[pageName] || pages.beranda;
 
@@ -169,7 +185,7 @@ document.addEventListener('DOMContentLoaded', () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  // 3. EVENT LISTENER NAVIGASI
+  // 4. EVENT LISTENER NAVIGASI
   navLinks.forEach(link => {
     link.addEventListener('click', (e) => {
       e.preventDefault();
@@ -179,7 +195,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // 4. LOGIKA BUKA / TUTUP MODAL & BOTTOM SHEET
+  // 5. LOGIKA BUKA / TUTUP MODAL & BOTTOM SHEET
   window.openBottomSheet = function() {
     if (sheetOverlay) sheetOverlay.classList.add('active');
   };
@@ -216,7 +232,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 5. MUAT HALAMAN AWAL
+  // 6. MUAT HALAMAN AWAL
   const initialPage = window.location.hash.replace('#', '') || 'beranda';
   navigateTo(initialPage);
 });
