@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>AppKu - Web App & Mobile Banking UI</title>
+  
+  <!-- Font Modern (Plus Jakarta Sans) -->
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  
+  <!-- Ikon Modern (Phosphor Icons) -->
+  <script src="https://unpkg.com"></script>
+  
+  <!-- CSS Utama -->
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <div class="app-layout">
+    
+    <!-- SIDEBAR (Hanya tampil di layar Desktop) -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo"><i class="ph-fill ph-sparkle"></i></div>
+        <span>AppKu</span>
+      </div>
+      <nav class="sidebar-menu">
+        <a href="#beranda" class="menu-item active" data-page="beranda">
+          <i class="ph ph-house"></i> Beranda
+        </a>
+        <a href="#laporan" class="menu-item" data-page="laporan">
+          <i class="ph ph-file-text"></i> Laporan
+        </a>
+        <a href="#jadwal" class="menu-item" data-page="jadwal">
+          <i class="ph ph-calendar-blank"></i> Jadwal
+        </a>
+        <a href="#profil" class="menu-item" data-page="profil">
+          <i class="ph ph-user"></i> Profil
+        </a>
+      </nav>
+    </aside>
+
+    <!-- KONTEN UTAMA -->
+    <main class="main-content">
+      
+      <!-- HEADER TETAP (Berubah otomatis sesuai halaman aktif) -->
+      <header class="top-header">
+        <div class="user-greeting">
+          <p class="greeting-sub" id="header-sub">Selamat Datang kembali,</p>
+          <h1 class="greeting-name" id="header-title">Budi Santoso</h1>
+        </div>
+        <button type="button" class="notif-btn" aria-label="Notifikasi">
+          <i class="ph ph-bell"></i>
+          <span class="badge"></span>
+        </button>
+      </header>
+
+      <!-- WADAH KONTEN DINAMIS (Diisi otomatis oleh assets/js/app.js) -->
+      <div id="app-view"></div>
+
+    </main>
+
+    <!-- BOTTOM NAVIGATION BAR (Hanya tampil di layar Mobile / HP) -->
+    <nav class="bottom-nav">
+      <a href="#beranda" class="nav-tab active" data-page="beranda">
+        <i class="ph-fill ph-house"></i>
+        <span>Beranda</span>
+      </a>
+      <a href="#laporan" class="nav-tab" data-page="laporan">
+        <i class="ph ph-file-text"></i>
+        <span>Laporan</span>
+      </a>
+      <button type="button" class="nav-tab scan-btn" id="fab-action" aria-label="Tambah Data" style="background: none; border: none; cursor: pointer;">
+        <div class="center-fab"><i class="ph-bold ph-plus"></i></div>
+      </button>
+      <a href="#jadwal" class="nav-tab" data-page="jadwal">
+        <i class="ph ph-calendar-blank"></i>
+        <span>Jadwal</span>
+      </a>
+      <a href="#profil" class="nav-tab" data-page="profil">
+        <i class="ph ph-user"></i>
+        <span>Profil</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <!-- Logika Navigasi Dinamis (SPA) -->
+
+  <!-- KOMPONEN MODAL / BOTTOM SHEET -->
+  <div class="sheet-overlay" id="sheet-overlay">
+    <div class="bottom-sheet" id="bottom-sheet">
+      <!-- Garis pegangan (Handle bar) khusus tampilan HP -->
+      <div class="sheet-handle"></div>
+      
+      <div class="sheet-header">
+        <h3>Tambah Aktivitas Baru</h3>
+        <button type="button" class="close-sheet" id="close-sheet" aria-label="Tutup">
+          <i class="ph ph-x"></i>
+        </button>
+      </div>
+
+      <form id="quick-form" class="sheet-form">
+        <div class="form-group">
+          <label for="input-judul">Judul Laporan / Kegiatan</label>
+          <input type="text" id="input-judul" placeholder="Contoh: Rekap Kehadiran Harian" required>
+        </div>
+
+        <div class="form-group">
+          <label for="input-kategori">Kategori</label>
+          <select id="input-kategori">
+            <option value="Laporan">Laporan Rutin</option>
+            <option value="Jadwal">Jadwal Kegiatan</option>
+            <option value="CSV">Konversi Data CSV</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn-submit">Simpan Data</button>
+      </form>
+    </div>
+  </div>
+
+
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
