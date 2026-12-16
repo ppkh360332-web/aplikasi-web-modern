@@ -1,6 +1,6 @@
 /* VARIABEL WARNA & STANDAR DESAIN */
 :root {
-  --primary: #0f52ba;        /* Biru elegan ala perbankan modern */
+  --primary: #0f52ba;
   --primary-dark: #09367a;
   --bg-body: #f4f7fb;
   --bg-card: #ffffff;
@@ -11,6 +11,8 @@
   --shadow-card: 0 12px 24px -6px rgba(15, 82, 186, 0.28);
   --radius-lg: 20px;
   --radius-md: 14px;
+  --sidebar-width: 260px;
+  --sidebar-collapsed-width: 82px;
 }
 
 * {
@@ -36,14 +38,25 @@ body {
 
 /* Sidebar Desktop */
 .sidebar {
-  width: 260px;
+  width: var(--sidebar-width);
   background: var(--bg-card);
   border-right: 1px solid var(--border-color);
-  padding: 24px 20px;
+  padding: 24px 16px;
   display: flex;
   flex-direction: column;
   position: fixed;
   height: 100vh;
+  transition: width 0.25s cubic-bezier(0.4, 0, 0.2, 1), padding 0.25s ease;
+  z-index: 50;
+  overflow: hidden;
+}
+
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 32px;
+  min-height: 40px;
 }
 
 .brand {
@@ -53,17 +66,39 @@ body {
   font-size: 1.35rem;
   font-weight: 700;
   color: var(--primary);
-  margin-bottom: 36px;
+  white-space: nowrap;
 }
 
 .brand-logo {
   width: 38px;
   height: 38px;
+  min-width: 38px;
   background: var(--primary);
   color: white;
   border-radius: 10px;
   display: grid;
   place-items: center;
+}
+
+/* Tombol Tutup / Buka Sidebar */
+.toggle-sidebar-btn {
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: var(--bg-body);
+  color: var(--text-muted);
+  font-size: 1.2rem;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: all 0.2s;
+}
+
+.toggle-sidebar-btn:hover {
+  background: #e2e8f0;
+  color: var(--text-main);
 }
 
 .sidebar-menu {
@@ -75,16 +110,24 @@ body {
 .menu-item {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 12px 16px;
+  gap: 14px;
+  padding: 12px 14px;
   text-decoration: none;
   color: var(--text-muted);
   font-weight: 500;
   border-radius: 12px;
   transition: all 0.2s;
+  white-space: nowrap;
 }
 
-.menu-item:hover, .menu-item.active {
+.menu-item i {
+  font-size: 1.35rem;
+  min-width: 22px;
+  text-align: center;
+}
+
+.menu-item:hover,
+.menu-item.active {
   background: #eff6ff;
   color: var(--primary);
   font-weight: 600;
@@ -93,11 +136,38 @@ body {
 /* Konten Utama Desktop */
 .main-content {
   flex: 1;
-  margin-left: 260px;
+  margin-left: var(--sidebar-width);
   padding: 32px 40px;
-  max-width: 1200px;
+  max-width: 100%;
+  transition: margin-left 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
+/* Mode Sidebar Tertutup (Collapsed) */
+.app-layout.sidebar-collapsed .sidebar {
+  width: var(--sidebar-collapsed-width);
+  padding: 24px 14px;
+}
+
+.app-layout.sidebar-collapsed .main-content {
+  margin-left: var(--sidebar-collapsed-width);
+}
+
+.app-layout.sidebar-collapsed .nav-text,
+.app-layout.sidebar-collapsed .brand {
+  display: none;
+}
+
+.app-layout.sidebar-collapsed .sidebar-header {
+  justify-content: center;
+}
+
+.app-layout.sidebar-collapsed .menu-item {
+  justify-content: center;
+  padding: 12px;
+}
+
+
+/* Header & Kartu Utama */
 .top-header {
   display: flex;
   justify-content: space-between;
@@ -139,7 +209,6 @@ body {
   right: 11px;
 }
 
-/* Kartu Utama */
 .primary-card {
   background: linear-gradient(135deg, var(--primary), var(--primary-dark));
   color: white;
@@ -304,170 +373,11 @@ body {
   color: #166534;
 }
 
-/* Sembunyikan Bottom Nav di Desktop */
 .bottom-nav {
   display: none;
 }
 
-/* =========================================
-   TAMPILAN MOBILE BANKING (≤ 768px)
-   ========================================= */
-@media (max-width: 768px) {
-  .sidebar {
-    display: none;
-  }
-
-  .main-content {
-    margin-left: 0;
-    padding: 0 0 95px 0; /* Ruang bawah untuk Bottom Nav */
-    width: 100%;
-  }
-
-  /* Header melengkung khas Mobile Banking */
-  .top-header {
-    background: var(--primary);
-    color: white;
-    padding: 24px 20px 76px 20px;
-    margin-bottom: 0;
-    border-bottom-left-radius: 28px;
-    border-bottom-right-radius: 28px;
-  }
-
-  .greeting-sub {
-    color: rgba(255, 255, 255, 0.8);
-    font-size: 0.8rem;
-  }
-
-  .greeting-name {
-    font-size: 1.25rem;
-  }
-
-  .notif-btn {
-    background: rgba(255, 255, 255, 0.15);
-    border: none;
-    color: white;
-    width: 40px;
-    height: 40px;
-  }
-
-  /* Floating Card menumpuk di atas header biru */
-  .hero-section {
-    padding: 0 20px;
-    margin-top: -54px;
-  }
-
-  .primary-card {
-    background: var(--bg-card);
-    color: var(--text-main);
-    padding: 20px;
-    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
-    margin-bottom: 24px;
-  }
-
-  .card-icon {
-    color: var(--primary);
-  }
-
-  .card-value {
-    color: var(--primary);
-    font-size: 1.75rem;
-    margin: 8px 0 14px;
-  }
-
-  .card-footer {
-    border-top-color: var(--border-color);
-    color: var(--text-muted);
-  }
-
-  /* Quick Actions 4 kolom rapi tanpa kotak tebal */
-  .quick-actions, .recent-list {
-    padding: 0 20px;
-  }
-
-  .action-grid {
-    gap: 10px;
-    margin-bottom: 24px;
-  }
-
-  .action-item {
-    background: transparent;
-    border: none;
-    padding: 6px 2px;
-  }
-
-  .action-item:active {
-    transform: scale(0.94);
-  }
-
-  .action-icon {
-    width: 54px;
-    height: 54px;
-    border-radius: 18px;
-    box-shadow: var(--shadow-sm);
-  }
-
-  .action-item span {
-    font-size: 0.75rem;
-    text-align: center;
-  }
-
-  /* Bottom Navigation Bar Melayang */
-  .bottom-nav {
-    display: flex;
-    justify-content: space-around;
-    align-items: center;
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    height: 68px;
-    background: var(--bg-card);
-    border-top: 1px solid var(--border-color);
-    box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.04);
-    z-index: 100;
-    padding: 0 8px;
-  }
-
-  .nav-tab {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-decoration: none;
-    color: var(--text-muted);
-    font-size: 0.7rem;
-    font-weight: 500;
-    gap: 4px;
-    flex: 1;
-  }
-
-  .nav-tab i {
-    font-size: 1.35rem;
-  }
-
-  .nav-tab.active {
-    color: var(--primary);
-    font-weight: 700;
-  }
-
-  /* Tombol Utama di Tengah Bottom Nav (Ala QRIS M-Banking) */
-  .center-fab {
-    width: 52px;
-    height: 52px;
-    background: var(--primary);
-    color: white;
-    border-radius: 50%;
-    display: grid;
-    place-items: center;
-    font-size: 1.4rem;
-    margin-top: -24px;
-    box-shadow: 0 6px 16px rgba(15, 82, 186, 0.35);
-    border: 4px solid var(--bg-body);
-  }
-}
-
-/* =========================================
-   KOMPONEN MODAL (DESKTOP) & BOTTOM SHEET (MOBILE)
-   ========================================= */
+/* Komponen Modal (Desktop) */
 .sheet-overlay {
   position: fixed;
   inset: 0;
@@ -583,8 +493,166 @@ body {
   background: var(--primary-dark);
 }
 
-/* Penyesuaian khusus layar HP (Meluncur dari bawah) */
+
+/* =========================================
+   TAMPILAN MOBILE BANKING (≤ 768px)
+   ========================================= */
 @media (max-width: 768px) {
+  .sidebar {
+    display: none;
+  }
+
+  .main-content,
+  .app-layout.sidebar-collapsed .main-content {
+    margin-left: 0;
+    padding: 0 0 95px 0;
+    width: 100%;
+  }
+
+  .top-header {
+    background: var(--primary);
+    color: white;
+    padding: 24px 20px 76px 20px;
+    margin-bottom: 0;
+    border-bottom-left-radius: 28px;
+    border-bottom-right-radius: 28px;
+  }
+
+  .greeting-sub {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.8rem;
+  }
+
+  .greeting-name {
+    font-size: 1.25rem;
+  }
+
+  .notif-btn {
+    background: rgba(255, 255, 255, 0.15);
+    border: none;
+    color: white;
+    width: 40px;
+    height: 40px;
+  }
+
+  .hero-section {
+    padding: 0 20px;
+    margin-top: -54px;
+  }
+
+  .primary-card {
+    background: var(--bg-card);
+    color: var(--text-main);
+    padding: 20px;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+    margin-bottom: 24px;
+  }
+
+  .card-icon {
+    color: var(--primary);
+  }
+
+  .card-value {
+    color: var(--primary);
+    font-size: 1.75rem;
+    margin: 8px 0 14px;
+  }
+
+  .card-footer {
+    border-top-color: var(--border-color);
+    color: var(--text-muted);
+  }
+
+  .quick-actions,
+  .recent-list {
+    padding: 0 20px;
+  }
+
+  .action-grid {
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+
+  .action-item {
+    background: transparent;
+    border: none;
+    padding: 6px 2px;
+  }
+
+  .action-item:active {
+    transform: scale(0.94);
+  }
+
+  .action-icon {
+    width: 54px;
+    height: 54px;
+    border-radius: 18px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .action-item span {
+    font-size: 0.75rem;
+    text-align: center;
+  }
+
+  .bottom-nav {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 68px;
+    background: var(--bg-card);
+    border-top: 1px solid var(--border-color);
+    box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.04);
+    z-index: 100;
+    padding: 0 8px;
+  }
+
+  .nav-tab {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 0.7rem;
+    font-weight: 500;
+    gap: 4px;
+    flex: 1;
+  }
+
+  .scan-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+  }
+
+  .nav-tab i {
+    font-size: 1.35rem;
+  }
+
+  .nav-tab.active {
+    color: var(--primary);
+    font-weight: 700;
+  }
+
+  .center-fab {
+    width: 52px;
+    height: 52px;
+    background: var(--primary);
+    color: white;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 1.4rem;
+    margin-top: -24px;
+    box-shadow: 0 6px 16px rgba(15, 82, 186, 0.35);
+    border: 4px solid var(--bg-body);
+  }
+
+  /* Bottom sheet meluncur dari bawah pada layar HP */
   .sheet-overlay {
     align-items: flex-end;
   }
